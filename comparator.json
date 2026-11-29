@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LonelyRunner.lrc_zero",
+    "LonelyRunner.lrc_one",
+    "LonelyRunner.lrc_two",
+    "LonelyRunner.lrc_three",
+    "LonelyRunner.lrc_four",
+    "LonelyRunner.hypH_four",
+    "LonelyRunner.hypH_five",
+    "LonelyRunner.hasLR_of_prime_reflection",
+    "LonelyRunner.hasLR_of_two_mul_add_one_prime",
+    "LonelyRunner.dist1_deletion_upper_half_ge",
+    "LonelyRunner.exists_mem_deletion_dist1_le_one_div",
+    "LonelyRunner.deletion_last_tight",
+    "LonelyRunner.zhang_question_8_4",
+    "LonelyRunner.tight_of_succ_prime",
+    "LonelyRunner.tight_16_257"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

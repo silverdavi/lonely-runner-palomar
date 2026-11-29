@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lonely runner conjecture: base cases up to five runners, prime reflection, deletion formula, and tight-orbit polynomial method"
+  description: >
+    Lean 4 + Mathlib formalization of unconditional theorems on the lonely runner conjecture (LRC):
+    (1) first-principles proofs of LRC(0), LRC(1), LRC(2), LRC(3), and LRC(4) (1 to 5 runners,
+    together with HypH 4 and HypH 5);
+    (2) a prime-reflection bounded-speed theorem proving LRC(n) on {1, ..., q - 1} whenever a prime q
+    satisfies (3n + 4) / 2 <= q <= 2n + 1, establishing the analytic core of max V <= 1.9n for all n;
+    (3) the exact upper-half deletion loneliness formula ML([n] \ {r}) = 1 / r for n / 2 < r <= n and
+    an affirmative resolution of Zhang's Question 8.4 (ML([n] \ {r}) > 1 / n for all n >= 3 and
+    1 <= r <= n - 1); and
+    (4) the polynomial-method tight-orbit lifting theorem Tight K (K^2 + 1) for every K >= 1 with
+    K + 1 prime, including K = 16 at modulus threshold Q0 = 257.
+    The repository also includes the zero-sorry formal proof backbone for the prime-sieve,
+    weighted-gain cover search (sbdd4), Schur-complement flag covolumes, and staged product-bound
+    closure used to certify LRC(k) up to k = 17 (18 runners).
+  authors:
+    - name: "David H. Silver"
+      orcid: "0000-0002-3071-304X"
+  responsible_maintainers:
+    - "David H. Silver"
+  license: "MIT"
+
+sources:
+  - title: "Unconditional computer-assisted proofs and Lean 4 verification of the lonely runner conjecture up to 18 runners"
+    authors: ["David H. Silver"]
+    id: "https://doi.org/10.5281/zenodo.24641893"
+    type: "preprint"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: "Companion manuscript and certificate archive (https://github.com/silverdavi/lonely-runner)."
+  - title: "Untere Schranken fuer zwei diophantische Approximations-Funktionen"
+    authors: ["Ulrich Betke", "Joerg M. Wills"]
+    id: "https://doi.org/10.1007/BF01322924"
+    type: "article"
+    location: "Monatsh. Math. 76 (1972), 214-217"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+  - title: "View-obstruction problems"
+    authors: ["Thomas W. Cusick"]
+    id: "https://doi.org/10.1007/BF01832623"
+    type: "article"
+    location: "Aequationes Math. 9 (1973), 165-170"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+  - title: "Flows, view obstructions, and the lonely runner"
+    authors: ["Wojciech Bienia", "Luis Goddyn", "Pavol Gvozdjak", "Andras Sebo", "Michael Tarsi"]
+    id: "https://doi.org/10.1006/jctb.1997.1770"
+    type: "article"
+    location: "J. Combin. Theory Ser. B 72 (1998), 1-9"
+    relationship: "independently-proves"
+    author_endorsement: "n/a"
+    note: "Five-runner case LRC(4) proved from first principles in LonelyRunner/LRC4.lean."
+  - title: "Tight instances of the lonely runner conjecture: one-entry modifications and the growth of speeds"
+    authors: ["Yuhan Zhang"]
+    id: "https://arxiv.org/abs/2608.13599"
+    type: "preprint"
+    location: "Question 8.4"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Question 8.4 is affirmatively resolved in DeletionLRC.lean (zhang_question_8_4)."
+  - title: "Eleven, twelve, and thirteen lonely runners"
+    authors: ["T. Sungkawichai", "T. Trakulthongchai"]
+    id: "https://arxiv.org/abs/2604.23906"
+    type: "preprint"
+    location: "Proposition 4.4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: "Polynomial-method tight-orbit lifting generalized to all prime K + 1 in tight_of_succ_prime."
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11J13"
+    - "11B75"
+    - "05D10"
+
+status:
+  scope: >
+    Challenge.lean exposes 15 unconditional theorems proved with zero sorry, zero native_decide, and
+    only the three standard Lean axioms. All 38 Lean modules in the Lake project start with `module`
+    and compile with zero sorry. Conditional master theorems for K = 5..17 in LonelyRunner/Master.lean
+    and LonelyRunner/UpTo15/InductionLadder.lean take external prime-gate certificates and
+    Korkine-Zolotarev reduced-basis inputs as explicit hypotheses and are not placed in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "LonelyRunner.lrc_zero"
+      file: "LonelyRunner/SmallLRC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.lrc_one"
+      file: "LonelyRunner/SmallLRC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.lrc_two"
+      file: "LonelyRunner/SmallLRC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.lrc_three"
+      file: "LonelyRunner/SmallLRC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.lrc_four"
+      file: "LonelyRunner/LRC4.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.hypH_five"
+      file: "LonelyRunner/LRC4.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.hasLR_of_prime_reflection"
+      file: "LonelyRunner/BoundedLRC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.zhang_question_8_4"
+      file: "DeletionLRC.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.tight_of_succ_prime"
+      file: "LonelyRunner/UpTo15/TightPrime.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "LonelyRunner.tight_16_257"
+      file: "LonelyRunner/Lemma11.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Multi-agent CLI orchestration with independent adversarial Lean audit"
+      tool_setup: "Lean 4.36.0 + Mathlib, automated #print axioms verification across 310+ declarations"
+  notes: >
+    Proofs and Lean 4 formalizations were developed in a human-directed, agent-assisted workflow.
+    Every module was checked by a separate audit pass verifying statement fidelity against ordinary
+    mathematical definitions and confirming `#print axioms` contains only propext, Classical.choice,
+    and Quot.sound.
+
+review:
+  status: "author-verified"
+  notes: >
+    Statement surface in Challenge.lean (100 lines) audited for mathematical fidelity, edge cases,
+    and axiom footprint (LonelyRunner/AxiomAudit.lean).
