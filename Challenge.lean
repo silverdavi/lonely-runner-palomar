@@ -15,14 +15,18 @@ Convention: `LRC m` states the lonely runner conjecture for `m` distinct positiv
 
 Results on this challenge surface:
 1. Unconditional base cases `LRC 0`, `LRC 1`, `LRC 2`, `LRC 3`, `LRC 4` (`hypH_four`, `hypH_five`).
-2. Prime-reflection bounded-speed theorem (`hasLR_of_prime_reflection` and
-   `hasLR_of_two_mul_add_one_prime`, giving the analytic core of `max V ≤ 1.9 n` for all `n`).
+2. Prime-reflection bounded-speed theorems (`hasLR_of_prime_reflection` proving `LRC n` on
+   `{1, ..., q - 1}` whenever `q` is prime with `(3n + 4) / 2 ≤ q ≤ 2n + 1`, and
+   `hasLR_of_two_mul_add_one_prime` proving `LRC n` on `{1, ..., 2n}` when `2n + 1` is prime).
 3. Exact upper-half deletion formula `ML([n] \ {r}) = 1 / r` for `n ≥ 2` and `n / 2 < r ≤ n`
    (`dist1_deletion_upper_half_ge`, `exists_mem_deletion_dist1_le_one_div`, `deletion_last_tight`)
    and affirmative resolution of Zhang's Question 8.4 (`zhang_question_8_4`: `ML([n] \ {r}) > 1 / n`
    for all `n ≥ 3` and `1 ≤ r ≤ n - 1`).
-4. Tight-orbit polynomial-method theorem for every prime `K + 1` (`tight_of_succ_prime`, with the
-   `K = 16` instance `tight_16_257`).
+4. Tight-orbit polynomial-method theorems (`tight_of_succ_prime` for every `K ≥ 1` with `K + 1`
+   prime at threshold `Q0 = K^2 + 1`, and the `K = 16` instance `tight_16_257` at `Q0 = 257`):
+   for every modulus `Q ≥ Q0` coprime to `K + 1` and every integer tuple `x : Fin K → ℤ` with
+   `x j ≡ j + 1 (mod Q)` for all `j` and at least one entry not divisible by `K + 1`, there exists
+   a real time `t` such that `dist1 (t * x j) ≥ 1 / (K + 1)` for every `j`.
 -/
 
 namespace LonelyRunner
@@ -39,7 +43,10 @@ public def LRC (m : ℕ) : Prop :=
 /-- Inductive hypothesis `HypH K`: `LRC m` holds for all `m < K`. -/
 public def HypH (K : ℕ) : Prop := ∀ m, m < K → LRC m
 
-/-- Tight-orbit lifting property `Tight K Q0` at modulus `Q ≥ Q0` coprime to `K + 1`. -/
+/-- Tight-orbit lifting property `Tight K Q0`: for every modulus `Q ≥ Q0` coprime to `K + 1` and
+every integer tuple `x : Fin K → ℤ` satisfying `x j ≡ j + 1 (mod Q)` for all `j` with at least one
+entry not divisible by `K + 1`, there exists a real time `t` such that
+`dist1 (t * x j) ≥ 1 / (K + 1)` for all `j`. -/
 public def Tight (K Q0 : ℕ) : Prop :=
   ∀ Q : ℕ, Q0 ≤ Q → Nat.Coprime Q (K + 1) → ∀ x : Fin K → ℤ,
     (∀ j : Fin K, x j ≡ ((j : ℕ) : ℤ) + 1 [ZMOD (Q : ℤ)]) →

@@ -7,13 +7,18 @@ project:
     Lean 4 + Mathlib formalization of unconditional theorems on the lonely runner conjecture (LRC):
     (1) first-principles proofs of LRC(0), LRC(1), LRC(2), LRC(3), and LRC(4) (1 to 5 runners,
     together with HypH 4 and HypH 5);
-    (2) a prime-reflection bounded-speed theorem proving LRC(n) on {1, ..., q - 1} whenever a prime q
-    satisfies (3n + 4) / 2 <= q <= 2n + 1, establishing the analytic core of max V <= 1.9n for all n;
+    (2) prime-reflection bounded-speed theorems proving LRC(n) on {1, ..., q - 1} whenever a prime q
+    satisfies (3n + 4) / 2 <= q <= 2n + 1 (hasLR_of_prime_reflection), and in particular on
+    {1, ..., 2n} whenever 2n + 1 is prime (hasLR_of_two_mul_add_one_prime);
     (3) the exact upper-half deletion loneliness formula ML([n] \ {r}) = 1 / r for n >= 2 and
     n / 2 < r <= n (equivalently 2 <= r <= n and n < 2r) and an affirmative resolution of
     Zhang's Question 8.4 (ML([n] \ {r}) > 1 / n for all n >= 3 and 1 <= r <= n - 1); and
     (4) the polynomial-method tight-orbit lifting theorem Tight K (K^2 + 1) for every K >= 1 with
-    K + 1 prime, including K = 16 at modulus threshold Q0 = 257.
+    K + 1 prime (tight_of_succ_prime), together with the K = 16 instance Tight 16 257
+    (tight_16_257): for every modulus Q >= Q0 coprime to K + 1 (Q0 = K^2 + 1, or Q0 = 257 for
+    K = 16) and every integer tuple x : Fin K -> Z with x_j = j + 1 (mod Q) for all j and at least
+    one entry not divisible by K + 1, there exists a real time t at which every scaled entry
+    t * x_j has distance at least 1 / (K + 1) from the nearest integer.
     The repository also includes the zero-sorry formal proof backbone for the prime-sieve,
     weighted-gain cover search (sbdd4), Schur-complement flag covolumes, and staged product-bound
     closure used to certify LRC(k) up to k = 17 (18 runners).
@@ -150,16 +155,19 @@ status:
 automation:
   methods:
     - method: "agent"
-      framework: "Multi-agent CLI orchestration with independent adversarial Lean audit"
-      tool_setup: "Lean 4.36.0 + Mathlib, automated #print axioms verification across 310+ declarations"
+      framework: "Human-directed multi-agent CLI orchestration"
+      tool_setup: "Lean 4.36.0 + Mathlib, lake comparator, and Palomar preflight workflow"
   notes: >
     Proofs and Lean 4 formalizations were developed in a human-directed, agent-assisted workflow.
-    Every module was checked by a separate audit pass verifying statement fidelity against ordinary
-    mathematical definitions and confirming `#print axioms` contains only propext, Classical.choice,
-    and Quot.sound.
+    Automated checks (`lake build`, `lake comparator`, and `.github/workflows/palomar-preflight.yml`)
+    verify compilation, zero `sorry` across the 37 proof modules, matching of `Solution.lean`
+    against the 15 statements in `Challenge.lean`, and that only the standard axioms
+    (`propext`, `Classical.choice`, `Quot.sound`) are used.
 
 review:
-  status: "author-verified"
+  status: "unreviewed"
   notes: >
-    Statement surface in Challenge.lean (100 lines) audited for mathematical fidelity, edge cases,
-    and axiom footprint (LonelyRunner/AxiomAudit.lean).
+    No independent human peer review has been completed yet. The author directed the formalization
+    and reviewed the metadata and scope descriptions, while statement matching, compilation, and
+    axiom checks for the 15 declarations in `Challenge.lean` were performed mechanically via
+    `lake build`, `lake comparator`, and the Palomar preflight CI workflow.
