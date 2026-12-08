@@ -17,10 +17,10 @@ Results on this challenge surface:
 1. Unconditional base cases `LRC 0`, `LRC 1`, `LRC 2`, `LRC 3`, `LRC 4` (`hypH_four`, `hypH_five`).
 2. Prime-reflection bounded-speed theorem (`hasLR_of_prime_reflection` and
    `hasLR_of_two_mul_add_one_prime`, giving the analytic core of `max V ≤ 1.9 n` for all `n`).
-3. Exact upper-half deletion formula `ML([n] \ {r}) = 1 / r` (`dist1_deletion_upper_half_ge`,
-   `exists_mem_deletion_dist1_le_one_div`, `deletion_last_tight`) and affirmative resolution of
-   Zhang's Question 8.4 (`zhang_question_8_4`: `ML([n] \ {r}) > 1 / n` for all `n ≥ 3` and
-   `1 ≤ r ≤ n - 1`).
+3. Exact upper-half deletion formula `ML([n] \ {r}) = 1 / r` for `n ≥ 2` and `n / 2 < r ≤ n`
+   (`dist1_deletion_upper_half_ge`, `exists_mem_deletion_dist1_le_one_div`, `deletion_last_tight`)
+   and affirmative resolution of Zhang's Question 8.4 (`zhang_question_8_4`: `ML([n] \ {r}) > 1 / n`
+   for all `n ≥ 3` and `1 ≤ r ≤ n - 1`).
 4. Tight-orbit polynomial-method theorem for every prime `K + 1` (`tight_of_succ_prime`, with the
    `K = 16` instance `tight_16_257`).
 -/

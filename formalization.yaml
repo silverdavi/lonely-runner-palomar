@@ -9,9 +9,9 @@ project:
     together with HypH 4 and HypH 5);
     (2) a prime-reflection bounded-speed theorem proving LRC(n) on {1, ..., q - 1} whenever a prime q
     satisfies (3n + 4) / 2 <= q <= 2n + 1, establishing the analytic core of max V <= 1.9n for all n;
-    (3) the exact upper-half deletion loneliness formula ML([n] \ {r}) = 1 / r for n / 2 < r <= n and
-    an affirmative resolution of Zhang's Question 8.4 (ML([n] \ {r}) > 1 / n for all n >= 3 and
-    1 <= r <= n - 1); and
+    (3) the exact upper-half deletion loneliness formula ML([n] \ {r}) = 1 / r for n >= 2 and
+    n / 2 < r <= n (equivalently 2 <= r <= n and n < 2r) and an affirmative resolution of
+    Zhang's Question 8.4 (ML([n] \ {r}) > 1 / n for all n >= 3 and 1 <= r <= n - 1); and
     (4) the polynomial-method tight-orbit lifting theorem Tight K (K^2 + 1) for every K >= 1 with
     K + 1 prime, including K = 16 at modulus threshold Q0 = 257.
     The repository also includes the zero-sorry formal proof backbone for the prime-sieve,
@@ -82,9 +82,11 @@ classification:
 
 status:
   scope: >
-    Challenge.lean exposes 15 unconditional theorems proved with zero sorry, zero native_decide, and
-    only the three standard Lean axioms. All 38 Lean modules in the Lake project start with `module`
-    and compile with zero sorry. Conditional master theorems for K = 5..17 in LonelyRunner/Master.lean
+    Challenge.lean exposes 15 unconditional theorem statements (with deliberate `by sorry`
+    placeholders, as required by Comparator) whose proofs in Solution.lean and the proof modules
+    compile with zero sorry, zero native_decide, and only the three standard Lean axioms. All 37
+    proof modules outside Challenge.lean start with `module` and compile with zero sorry; Comparator
+    verifies the Solution proofs against Challenge.lean. Conditional master theorems for K = 5..17 in LonelyRunner/Master.lean
     and LonelyRunner/UpTo15/InductionLadder.lean take external prime-gate certificates and
     Korkine-Zolotarev reduced-basis inputs as explicit hypotheses and are not placed in Challenge.lean.
   sorry_count: 0

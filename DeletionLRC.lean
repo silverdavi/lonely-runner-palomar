@@ -18,7 +18,7 @@ Formalizes **Theorem G1** (exact upper-half deletion loneliness and Zhang's Ques
 2. **Upper-half optimality via Dirichlet's theorem** (`exists_mem_deletion_dist1_le_one_div`):
    For `2 ≤ r ≤ n` and *every* `t : ℝ`, some `i ∈ (Finset.Icc 1 n).erase r` satisfies
    `dist1 (t * i) ≤ 1 / r`. Combined with `dist1_deletion_upper_half_ge`, this establishes
-   `ML({1, …, n} \ {r}) = 1 / r` for all `n / 2 < r ≤ n`.
+   `ML({1, …, n} \ {r}) = 1 / r` for all `n ≥ 2` and `n / 2 < r ≤ n` (equivalently `2 ≤ r ≤ n` and `n < 2 * r`).
 3. **Lower-half witness bound** (`exists_time_deletion_ge_two_div`):
    For `1 ≤ r ≤ n` and any `D ≥ n + 1 + r` with `Nat.Coprime r D`, the modular-inverse witness
    `t = u / D` (`u * r ≡ 1 (mod D)`) achieves `2 / D ≤ dist1 (t * i)` for every
@@ -63,7 +63,7 @@ theorem dist1_sub_le_abs_fract_sub (x y : ℝ) :
     ring
   rwa [hrew] at h
 
-/-! ## §2  Upper-half exact formula `ML({1, …, n} \ {r}) = 1 / r` (`n / 2 < r ≤ n`) -/
+/-! ## §2  Upper-half exact formula `ML({1, …, n} \ {r}) = 1 / r` (`n ≥ 2`, `n / 2 < r ≤ n`) -/
 
 /-- **Theorem G1 (upper-half lower bound).**  If `n < 2 * r` (`n / 2 < r`), then at `t = 1 / r`,
 every `i ∈ (Finset.Icc 1 n).erase r` satisfies `1 / r ≤ dist1 ((1 / r) * i)`. -/
